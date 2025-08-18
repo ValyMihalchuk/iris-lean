@@ -1,6 +1,6 @@
 name = "iris"
 srcDir = "./src/"
-defaultTargets = ["Iris", "IrisTest"]
+defaultTargets = ["Iris"]
 
 [[require]]
 name = "Qq"
@@ -9,7 +9,3 @@ version = "git#stable"
 
 [[lean_lib]]
 name = "Iris"
-
-[[lean_lib]]
-name = "IrisTest"
-globs = ["Iris.*"]

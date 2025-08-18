@@ -10,6 +10,7 @@ import Iris.BI.BI
 import Iris.Std.Classes
 
 namespace Iris.BI
+open scoped Iris.BI.BIBase
 open Iris.Std
 open BI
 

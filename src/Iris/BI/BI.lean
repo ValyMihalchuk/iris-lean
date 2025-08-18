@@ -7,8 +7,11 @@ import Iris.Algebra.OFE
 import Iris.BI.BIBase
 
 namespace Iris
+
 open Iris.Std OFE
 open Lean
+open scoped Iris.BI.BIBase
+
 
 def liftRel (R : α → β → Prop) (A : α → Prop) (B : β → Prop) : Prop :=
   (∀ a, A a → ∃ b, B b ∧ R a b) ∧ (∀ b, B b → ∃ a, A a ∧ R a b)

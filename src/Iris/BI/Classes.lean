@@ -5,8 +5,9 @@ Authors: Lars König, Mario Carneiro
 -/
 import Iris.BI.BI
 
-namespace Iris.BI
 
+namespace Iris.BI
+open scoped Iris.BI.BIBase
 /-- Require that the proposition `P` is persistent. -/
 class Persistent [BI PROP] (P : PROP) where
   persistent : P ⊢ <pers> P

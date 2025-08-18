@@ -11,6 +11,7 @@ import Iris.Std.Rewrite
 import Iris.Std.TC
 
 namespace Iris.BI
+open scoped Iris.BI.BIBase
 open Iris.Std BI
 
 /-! # Entails -/

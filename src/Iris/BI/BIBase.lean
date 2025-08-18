@@ -36,33 +36,33 @@ def «forall» [BIBase PROP] {α : Sort _} (P : α → PROP) : PROP := sForall f
 def «exists» [BIBase PROP] {α : Sort _} (P : α → PROP) : PROP := sExists fun p => ∃ a, P a = p
 
 /-- Entailment on separation logic propositions. -/
-macro:25 P:term:29 " ⊢ " Q:term:25 : term => ``(BIBase.Entails iprop($P) iprop($Q))
+scoped macro:25 P:term:29 " ⊢ " Q:term:25 : term => ``(BIBase.Entails iprop($P) iprop($Q))
 
 delab_rule BIBase.Entails
   | `($_ $P $Q) => do ``($(← unpackIprop P) ⊢ $(← unpackIprop Q))
 
 /-- Embedding of pure Lean proposition as separation logic proposition. -/
-syntax "⌜" term "⌝" : term
+scoped syntax "⌜" term "⌝" : term
 /-- Separating conjunction. -/
-syntax:35 term:36 " ∗ " term:35 : term
+scoped syntax:35 term:36 " ∗ " term:35 : term
 /-- Separating implication. -/
-syntax:25 term:26 " -∗ " term:25 : term
+scoped syntax:25 term:26 " -∗ " term:25 : term
 /-- Persistency modality. `persistently` is a primitive of BI. -/
-syntax:max "<pers> " term:40 : term
+scoped syntax:max "<pers> " term:40 : term
 /-- Later modality. `later` is a primitive of BI. -/
-syntax:max "▷ " term:40 : term
+scoped syntax:max "▷ " term:40 : term
 
 /-- Bidirectional implication on separation logic propositions. -/
-syntax:27 term:28 " ↔ " term:28 : term
+scoped syntax:27 term:28 " ↔ " term:28 : term
 /-- Bidrectional separating implication on separation logic propositions. -/
-syntax:27 term:28 " ∗-∗ " term:28 : term
+scoped syntax:27 term:28 " ∗-∗ " term:28 : term
 
 /-- Existential quantification on separation logic propositions. -/
-macro "∃" xs:explicitBinders ", " b:term : term => do
+scoped macro "∃" xs:explicitBinders ", " b:term : term => do
   return ⟨← expandExplicitBinders ``BIBase.exists xs b⟩
 
 -- `iprop` syntax interpretation
-macro_rules
+scoped macro_rules
   | `(iprop(emp))       => ``(BIBase.emp)
   | `(iprop(⌜$φ⌝))      => ``(BIBase.pure $φ)
   | `(iprop($P ∧ $Q))   => ``(BIBase.and iprop($P) iprop($Q))
@@ -107,33 +107,33 @@ delab_rule BIBase.imp
 
 /- This is necessary since the `∀` syntax is not defined using `explicitBinders` and we can
 therefore not use `expandExplicitBinders` as for `∃`. -/
-macro_rules
+scoped macro_rules
   | `(iprop(∀ _%$tk, $Ψ)) => ``(BIBase.forall (fun _%$tk => iprop($Ψ)))
-macro_rules
+scoped macro_rules
   | `(iprop(∀ $x:ident, $Ψ)) => ``(BIBase.forall (fun $x => iprop($Ψ)))
-macro_rules
+scoped macro_rules
   | `(iprop(∀ (_%$tk : $t), $Ψ)) => ``(BIBase.forall (fun (_%$tk : $t) => iprop($Ψ)))
   | `(iprop(∀ (_%$tk $xs* : $t), $Ψ)) =>
     ``(BIBase.forall (fun (_%$tk : $t) => iprop(∀ ($xs* : $t), $Ψ)))
-macro_rules
+scoped macro_rules
   | `(iprop(∀ ($x:ident : $t), $Ψ)) => ``(BIBase.forall (fun ($x : $t) => iprop($Ψ)))
   | `(iprop(∀ ($x:ident $xs* : $t), $Ψ)) =>
     ``(BIBase.forall (fun ($x : $t) => iprop(∀ ($xs* : $t), $Ψ)))
-macro_rules
+scoped macro_rules
   | `(iprop(∀ {_%$tk : $t}, $Ψ)) =>
     ``(BIBase.forall (fun {_%$tk : $t}  => iprop($Ψ)))
   | `(iprop(∀ {_%$tk $xs* : $t}, $Ψ)) =>
     ``(BIBase.forall (fun {_%$tk : $t}  => iprop(∀ {$xs* : $t}, $Ψ)))
-macro_rules
+scoped macro_rules
   | `(iprop(∀ {$x:ident : $t}, $Ψ)) =>
     ``(BIBase.forall (fun ($x : $t) => iprop($Ψ)))
   | `(iprop(∀ {$x:ident $xs* : $t}, $Ψ)) =>
     ``(BIBase.forall (fun ($x : $t) => iprop(∀ {$xs* : $t}, $Ψ)))
-macro_rules
+scoped macro_rules
   | `(iprop(∀ $x $y $xs*, $Ψ)) => ``(iprop(∀ $x, ∀ $y $xs*, $Ψ))
 
 -- `iprop` macros
-macro_rules
+scoped macro_rules
   | `(iprop(True))  => ``(BIBase.pure True)
   | `(iprop(False)) => ``(BIBase.pure False)
   | `(iprop(¬$P))   => ``(iprop($P → False))
@@ -141,7 +141,7 @@ macro_rules
 def iff     [BIBase PROP] (P Q : PROP) : PROP := iprop((P → Q) ∧ (Q → P))
 def wandIff [BIBase PROP] (P Q : PROP) : PROP := iprop((P -∗ Q) ∧ (Q -∗ P))
 
-macro_rules
+scoped macro_rules
   | `(iprop($P ↔ $Q))   => ``(iff iprop($P) iprop($Q))
   | `(iprop($P ∗-∗ $Q)) => ``(wandIff iprop($P) iprop($Q))
 
@@ -155,13 +155,13 @@ delab_rule wandIff
 def affinely (P) := emp ∧ P
 ```
 -/
-syntax:max "<affine> " term:40 : term
+scoped syntax:max "<affine> " term:40 : term
 /-- Absorbing modality, `absorbingly`.
 ```
 def absorbingly (P) := True ∗ P
 ```
 -/
-syntax:max "<absorb> " term:40 : term
+scoped syntax:max "<absorb> " term:40 : term
 
 def affinely    [BIBase PROP] (P : PROP) : PROP := iprop(emp ∧ P)
 def absorbingly [BIBase PROP] (P : PROP) : PROP := iprop(True ∗ P)
@@ -171,9 +171,9 @@ structure BiEntails [BIBase PROP] (P Q : PROP) where
   mpr : Q ⊢ P
 
 /-- Entailment on separation logic propositions with an empty context. -/
-macro:25 "⊢ " P:term:25 : term => ``(emp ⊢ $P)
+scoped macro:25 "⊢ " P:term:25 : term => ``(emp ⊢ $P)
 /-- Bidirectional entailment on separation logic propositions. -/
-macro:25 P:term:29 " ⊣⊢ " Q:term:29 : term => ``(BiEntails iprop($P) iprop($Q))
+scoped macro:25 P:term:29 " ⊣⊢ " Q:term:29 : term => ``(BiEntails iprop($P) iprop($Q))
 
 delab_rule BIBase.Entails
   | `($_ iprop(emp) $P) => do ``(⊢ $(← unpackIprop P))
@@ -181,7 +181,7 @@ delab_rule BIBase.Entails
 delab_rule BIBase.BiEntails
   | `($_ $P $Q) => do ``($(← unpackIprop P) ⊣⊢ $(← unpackIprop Q))
 
-macro_rules
+scoped macro_rules
   | `(iprop(<affine> $P)) => ``(affinely iprop($P))
   | `(iprop(<absorb> $P)) => ``(absorbingly iprop($P))
 
@@ -195,11 +195,11 @@ delab_rule absorbingly
 def intuitionistically (P) := <affine> <pers> P
 ```
 -/
-syntax:max "□ " term:40 : term
+scoped syntax:max "□ " term:40 : term
 
 def intuitionistically [BIBase PROP] (P : PROP) : PROP := iprop(<affine> <pers> P)
 
-macro_rules
+scoped macro_rules
   | `(iprop(□ $P)) => ``(intuitionistically iprop($P))
 
 delab_rule intuitionistically
@@ -210,32 +210,32 @@ delab_rule intuitionistically
 def persistentlyIf (p : Bool) (P : PROP) := if p then <pers> P else P
 ```
 -/
-syntax:max "<pers>?"   term:max ppHardSpace term:40 : term
+scoped syntax:max "<pers>?"   term:max ppHardSpace term:40 : term
 /-- Conditional affine modality.
 ```
 def affinelyIf (p : Bool) (P : PROP) := if p then <affine> P else P
 ```
 -/
-syntax:max "<affine>?" term:max ppHardSpace term:40 : term
+scoped syntax:max "<affine>?" term:max ppHardSpace term:40 : term
 /-- Conditional absorbing modality.
 ```
 def absorbinglyIf (p : Bool) (P : PROP) := if p then <absorb> P else P
 ```
 -/
-syntax:max "<absorb>?" term:max ppHardSpace term:40 : term
+scoped syntax:max "<absorb>?" term:max ppHardSpace term:40 : term
 /-- Conditional intuitionistic modality.
 ```
 def intuitionisticallyIf (p : Bool) (P : PROP) := if p then □ P else P
 ```
 -/
-syntax:max "□?"        term:max ppHardSpace term:40 : term
+scoped syntax:max "□?"        term:max ppHardSpace term:40 : term
 
 def persistentlyIf [BIBase PROP] (p : Bool) (P : PROP) : PROP := iprop(if p then <pers> P else P)
 def affinelyIf [BIBase PROP] (p : Bool) (P : PROP) : PROP := iprop(if p then <affine> P else P)
 def absorbinglyIf [BIBase PROP] (p : Bool) (P : PROP) : PROP := iprop(if p then <absorb> P else P)
 def intuitionisticallyIf [BIBase PROP] (p : Bool) (P : PROP) : PROP := iprop(if p then □ P else P)
 
-macro_rules
+scoped macro_rules
   | `(iprop(<pers>?$p $P))   => ``(persistentlyIf $p iprop($P))
   | `(iprop(<affine>?$p $P)) => ``(affinelyIf $p iprop($P))
   | `(iprop(<absorb>?$p $P)) => ``(absorbinglyIf $p iprop($P))
@@ -257,18 +257,18 @@ def bigOr [BIBase PROP] (Ps : List PROP) : PROP := bigOp or iprop(False) Ps
 /-- Fold the separating conjunction `∗` over a list of separation logic propositions. -/
 def bigSep [BIBase PROP] (Ps : List PROP) : PROP := bigOp sep iprop(emp) Ps
 
-notation:40 "[∧] " Ps:max => bigAnd Ps
-notation:40 "[∨] " Ps:max => bigOr Ps
-notation:40 "[∗] " Ps:max => bigSep Ps
+scoped notation:40 "[∧] " Ps:max => bigAnd Ps
+scoped notation:40 "[∨] " Ps:max => bigOr Ps
+scoped notation:40 "[∗] " Ps:max => bigSep Ps
 
 
 /-- Iterated later modality. -/
-syntax:max "▷^[" term:45 "]" term:40 : term
+scoped syntax:max "▷^[" term:45 "]" term:40 : term
 
 def laterN [BIBase PROP] (n : Nat) (P : PROP) : PROP :=
   match n with | .zero => P | .succ n' => later <| laterN n' P
 
-macro_rules
+scoped macro_rules
   | `(iprop(▷^[$n] $P))   => ``(laterN $n iprop($P))
 
 delab_rule laterN
@@ -276,13 +276,12 @@ delab_rule laterN
 
 
 /-- Except-0 modality -/
-syntax:max "◇ " term:40 : term
+scoped syntax:max "◇ " term:40 : term
 
 def except0 [BIBase PROP] (P : PROP) := iprop(▷ False ∨ P)
 
-macro_rules
+scoped macro_rules
   | `(iprop(◇ $P)) => ``(except0 iprop($P))
 
 delab_rule except0
   | `($_ $P) => do ``(iprop(◇ $(← unpackIprop P)))
-

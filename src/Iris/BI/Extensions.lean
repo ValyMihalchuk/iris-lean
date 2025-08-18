@@ -7,7 +7,7 @@ import Iris.BI.Classes
 import Iris.BI.BI
 
 namespace Iris.BI
-
+open scoped Iris.BI.BIBase
 /-- Require that a separation logic with the carrier type `PROP` is an affine separation logic. -/
 class BIAffine (PROP : Type _) [BI PROP] where
   affine (P : PROP) : Affine P
